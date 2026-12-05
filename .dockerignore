@@ -1,0 +1,10 @@
+.git
+.env
+.vite
+node_modules
+app
+public/build
+public/hot
+bootstrap/ssr
+storage/database.sqlite*
+storage/framework/air*

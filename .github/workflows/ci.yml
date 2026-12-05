@@ -1,0 +1,158 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    # Tests use a database named after DATABASE_URL (RefreshDatabase).
+    DATABASE_URL: sqlite:storage/database.sqlite
+    # Port the app listens on inside the container (used by the smoke test).
+    APP_PORT: '8000'
+
+jobs:
+    test:
+        name: Lint and test
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-go@v5
+              with:
+                  go-version-file: go.mod
+                  cache: true
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: lts/*
+                  cache: npm
+
+            - name: Prepare .env
+              run: |
+                  if [ -f .env.example ]; then cp .env.example .env; else touch .env; fi
+                  sed -i '/^APP_KEY=/d;/^DATABASE_URL=/d' .env
+                  echo "APP_KEY=base64:$(openssl rand -base64 32)" >> .env
+                  echo "DATABASE_URL=${DATABASE_URL}" >> .env
+                  mkdir -p storage
+
+            - name: Install frontend dependencies
+              run: npm ci
+
+            - name: Frontend format, lint and types
+              run: npm run check
+
+            - name: Build frontend
+              run: npm run build
+
+            - name: Check gofmt
+              run: |
+                  unformatted="$(gofmt -l $(git ls-files '*.go'))"
+                  if [ -n "$unformatted" ]; then
+                    echo "Run gofmt on:"; echo "$unformatted"; exit 1
+                  fi
+
+            - name: Verify modules
+              run: |
+                  go mod verify
+                  go mod tidy
+                  git diff --exit-code go.mod go.sum
+
+            - name: Vet
+              run: go vet ./...
+
+            - name: Build
+              run: go build ./...
+
+            - name: Test
+              run: go test -race -covermode=atomic -coverprofile=coverage.out ./...
+
+            - name: Coverage summary
+              run: go tool cover -func=coverage.out | tail -n 1
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: coverage
+                  path: coverage.out
+                  retention-days: 7
+
+    security:
+        name: Security checks
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+            pull-requests: read
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - uses: actions/setup-go@v5
+              with:
+                  go-version-file: go.mod
+                  cache: true
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: lts/*
+
+            - name: govulncheck (known vulnerabilities in Go dependencies)
+              run: |
+                  go install golang.org/x/vuln/cmd/govulncheck@latest
+                  govulncheck ./...
+
+            - name: gosec (insecure Go code patterns)
+              run: |
+                  go install github.com/securego/gosec/v2/cmd/gosec@latest
+                  gosec -exclude-dir=node_modules -exclude-dir=bootstrap/ssr ./...
+
+            - name: npm audit (production dependencies)
+              run: npm audit --omit=dev --audit-level=high
+
+            - name: gitleaks (committed secrets)
+              uses: gitleaks/gitleaks-action@v2
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    docker:
+        name: Docker build and smoke test
+        needs: test
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - name: Build image
+              run: docker build -t laragopher:ci .
+
+            - name: Smoke test /up
+              run: |
+                  docker run -d --name app -p "${APP_PORT}:${APP_PORT}" \
+                    -e APP_ENV=production \
+                    -e APP_DEBUG=false \
+                    -e APP_KEY="base64:$(openssl rand -base64 32)" \
+                    -e DATABASE_URL=sqlite:storage/database.sqlite \
+                    -e SERVER_HOST=0.0.0.0 \
+                    -e SERVER_PORT="${APP_PORT}" \
+                    laragopher:ci
+                  for i in $(seq 1 30); do
+                    if curl -fsS "http://127.0.0.1:${APP_PORT}/up"; then echo; exit 0; fi
+                    sleep 2
+                  done
+                  docker logs app
+                  exit 1

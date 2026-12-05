@@ -1,0 +1,40 @@
+app = 'laragopher'
+primary_region = 'sin'
+
+[build]
+dockerfile = 'Dockerfile'
+
+[env]
+APP_ENV = 'production'
+APP_DEBUG = 'false'
+DATABASE_URL = 'sqlite:storage/database.sqlite'
+SERVER_HOST = '0.0.0.0'
+SERVER_PORT = '8000'
+SESSION_DRIVER = 'database'
+CACHE_STORE = 'database'
+QUEUE_CONNECTION = 'database'
+
+[[mounts]]
+source = 'laragopher_storage'
+destination = '/app/storage'
+initial_size = '1gb'
+
+[http_service]
+internal_port = 8000
+force_https = true
+auto_stop_machines = 'stop'
+auto_start_machines = true
+min_machines_running = 0
+processes = ['app']
+
+[[http_service.checks]]
+interval = '30s'
+timeout = '5s'
+grace_period = '10s'
+method = 'GET'
+path = '/up'
+
+[[vm]]
+memory = '256mb'
+cpu_kind = 'shared'
+cpus = 1
