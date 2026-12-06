@@ -2,7 +2,7 @@ import { Form, Head } from '@inertiajs/react';
 import { useState } from 'react';
 
 import { FieldError, FormErrorBanner } from '../../components/FieldError';
-import laravel from '../../../images/laravel.svg';
+import logo from '../../../images/laragopher.svg';
 import loginBg from '../../../images/login-bg.webp';
 
 export default function Login() {
@@ -26,8 +26,8 @@ export default function Login() {
 
                 <div className="relative z-10 flex w-full max-w-[400px] animate-fade-up flex-col items-center">
                     <div className="mb-7 flex flex-col items-center text-center">
-                        <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-lg shadow-black/30 backdrop-blur-xl transition-transform duration-300 hover:scale-105">
-                            <img src={laravel} alt="LaraGopher" className="h-5 w-auto brightness-0 invert" />
+                        <div className="mb-4 flex size-14 items-center justify-center rounded-2xl shadow-xl shadow-black/40 transition-transform duration-300 hover:scale-105">
+                            <img src={logo} alt="LaraGopher" className="size-14 drop-shadow-md" />
                         </div>
                         <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
                             Đăng nhập LaraGopher
@@ -186,6 +186,13 @@ export default function Login() {
 
                     <p className="mt-6 text-center text-xs text-zinc-500">
                         Bảo vệ bởi xác thực phiên &amp; giới hạn tốc độ đăng nhập.
+                    </p>
+                    <p className="mt-2 flex items-center gap-2 text-center text-[11px] text-zinc-500">
+                        <span>© 2026 SonNN</span>
+                        <span className="text-zinc-700">·</span>
+                        <span className="rounded-md bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 ring-1 ring-inset ring-white/10">
+                            v1.0.0-alpha
+                        </span>
                     </p>
                 </div>
             </div>

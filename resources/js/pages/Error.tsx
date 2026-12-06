@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 
-import laravel from '../../images/laravel.svg';
+import logo from '../../images/laragopher.svg';
 
 interface Props {
     error: {
@@ -53,8 +53,8 @@ export default function Error({ error }: Props) {
                 />
 
                 <div className="relative z-10 flex w-full max-w-md animate-fade-up flex-col items-center text-center">
-                    <div className="mb-6 flex size-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-lg shadow-black/40 backdrop-blur-xl">
-                        <img src={laravel} alt="LaraGopher" className="h-6 w-auto brightness-0 invert" />
+                    <div className="mb-6 flex size-16 items-center justify-center rounded-2xl shadow-xl shadow-black/40">
+                        <img src={logo} alt="LaraGopher" className="size-16 drop-shadow-md" />
                     </div>
 
                     <span className="inline-flex items-center gap-2 rounded-full border border-[#F53003]/30 bg-[#F53003]/15 px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-[#ff7354]">

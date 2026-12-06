@@ -1,8 +1,8 @@
-# LaraGopher
+# LaraGopher `v1.0.0-alpha`
 
 Full-stack **Order & Sales Management** web application built with **Laravel for Go**, **Inertia v3**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-- **Live Demo**: https://laragopher.fly.dev
+- **Live Demo**: https://app.laragopher.workers.dev *(Cloudflare Workers Edge WAF → locked Fly.io origin)*
 
 ## Features
 
@@ -20,22 +20,8 @@ Full-stack **Order & Sales Management** web application built with **Laravel for
 - **UX, Error Handling & Security**:
   - Unified **LaraGopher** obsidian (`#090B12`) & crimson (`#F53003`) design language with smooth entrance/drawer/modal animations and floating auto-dismiss toast notifications.
   - Custom Vietnamese validation messages, inline field error indicators, shake error banners (no default browser popups), and contextual HTTP error pages (`403`, `404`, `419`, `429`, `500`, `503`).
-  - Session-based login with username, rate limiting, per-user order isolation, and policy checks (`ViewOrder`, `UpdateOrder`, `DeleteOrder`).
-
-## Routes
-
-| Method | Path | Description |
-| --- | --- | --- |
-| `GET` | `/login` | Sign-in page |
-| `POST` | `/login` | Authenticate user session |
-| `POST` | `/logout` | Sign out |
-| `GET` | `/dashboard` | Sales analytics, 7-day trend & recent orders |
-| `GET` | `/orders` | List, filter, and search orders |
-| `GET` | `/orders/export` | Export filtered orders as UTF-8 CSV |
-| `POST` | `/orders` | Create a new order |
-| `PUT` | `/orders/{order}` | Update an existing order |
-| `PATCH` | `/orders/{order}/status` | Quick-update order status or payment status |
-| `DELETE` | `/orders/{order}` | Delete an order |
+  - Session-based login with username, multi-tier token-bucket rate limiting (login, order writes, CSV exports, API), hardened security headers (`X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `HSTS`), and optional `X-Edge-Secret` origin protection for Cloudflare Edge.
+  - Per-user order isolation and policy checks (`ViewOrder`, `UpdateOrder`, `DeleteOrder`).
 
 ## Authentication & Request Flow
 
@@ -68,12 +54,18 @@ docker build -t laragopher .
 docker run -p 8000:8000 --env-file .env laragopher
 ```
 
-## Deploy to Fly.io
+## Deploy to Fly.io & Cloudflare Edge
 
 The repository includes [fly.toml](fly.toml) configured for Singapore (`sin`), port `8000`, `/up` health checks, and a persistent volume mounted at `/app/storage` for SQLite.
 
+In production, traffic enters through a **Cloudflare Workers Edge Proxy** that:
+- Blocks vulnerability probes (`.env`, `.git`, `.php`, `/wp-*`, `xmlrpc`, `phpmyadmin`, path traversal) at the edge with `403`.
+- Injects an encrypted `X-Edge-Secret` header and forwards the real client IP (`CF-Connecting-IP` → `X-Forwarded-For`).
+- Rewrites `Origin`/`Referer` and `Location` redirects seamlessly while the origin's `EdgeSecret` middleware rejects any direct origin bypass (`403`, except `/up`).
+
 ```sh
 fly secrets set APP_KEY="base64:$(openssl rand -base64 32)"
+fly secrets set EDGE_ORIGIN_SECRET="$(openssl rand -hex 32)"
 fly deploy --ha=false
 ```
 
@@ -81,4 +73,4 @@ fly deploy --ha=false
 
 ## License
 
-[MIT](https://opensource.org/licenses/MIT)
+© 2026 **SonNN** · Released under the [MIT License](LICENSE.md).

@@ -1,7 +1,7 @@
 import { Form, Link, usePage } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
 
-import laravel from '../../images/laravel.svg';
+import logo from '../../images/laragopher.svg';
 import Toast from '../components/Toast';
 import type { User } from '../types/order';
 
@@ -69,10 +69,12 @@ export default function AppLayout({ title, subtitle, activeNav, actions, childre
     const sidebarContent = (
         <div className="flex h-full flex-col justify-between">
             <div className="flex flex-col gap-8">
-                <Link href="/dashboard" className="flex items-center gap-3 px-2">
-                    <div className="flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 shadow-md shadow-black/30">
-                        <img src={laravel} alt="LaraGopher" className="h-4 w-auto brightness-0 invert" />
-                    </div>
+                <Link href="/dashboard" className="group flex items-center gap-3 px-2">
+                    <img
+                        src={logo}
+                        alt="LaraGopher"
+                        className="size-9 shrink-0 rounded-xl shadow-md shadow-black/40 transition-transform duration-200 group-hover:scale-105"
+                    />
                     <div>
                         <p className="font-display text-base font-extrabold tracking-tight text-white">LaraGopher</p>
                         <p className="text-[11px] font-medium text-zinc-400">Quản lý bán hàng</p>
@@ -201,6 +203,18 @@ export default function AppLayout({ title, subtitle, activeNav, actions, childre
                 <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
                     {children}
                 </main>
+
+                <footer className="no-print mt-auto border-t border-zinc-200/80 bg-white/60">
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3.5 text-xs text-zinc-500 sm:px-6 lg:px-8">
+                        <p>
+                            © 2026 <span className="font-semibold text-zinc-700">SonNN</span> · LaraGopher
+                        </p>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-700 ring-1 ring-inset ring-zinc-200">
+                            <span className="size-1.5 rounded-full bg-[#F53003]" />
+                            v1.0.0-alpha
+                        </span>
+                    </div>
+                </footer>
             </div>
         </div>
     );

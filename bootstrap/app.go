@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/db/sqlite"
 	"go.laravel.com/inertia"
+	"go.laravel.com/middleware"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -15,6 +16,7 @@ import (
 	"app/database/seeders"
 	"app/jobs"
 	"app/listeners"
+	appmiddleware "app/middleware"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -31,6 +33,13 @@ func Options() laravel.Options {
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Proxies = []string{"*"}
+
+			m.Global.Prepend(appmiddleware.EdgeSecret{})
+			m.Global.Append(appmiddleware.SecurityHeaders{
+				HSTS: cfg.App.Env == config.Production,
+			})
+
+			m.API.Append(middleware.ThrottlePerMinute(60).WithBucket("api"))
 
 			m.Web.Append(auth.Session[models.User]{Username: "username"})
 
