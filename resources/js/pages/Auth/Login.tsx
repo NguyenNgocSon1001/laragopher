@@ -1,6 +1,7 @@
 import { Form, Head } from '@inertiajs/react';
 import { useState } from 'react';
 
+import { FieldError, FormErrorBanner } from '../../components/FieldError';
 import laravel from '../../../images/laravel.svg';
 import loginBg from '../../../images/login-bg.webp';
 
@@ -9,44 +10,40 @@ export default function Login() {
 
     return (
         <>
-            <Head title="Sign in — LaraGopher" />
+            <Head title="Đăng nhập — LaraGopher" />
 
             <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#090B12] px-4 py-12 text-white selection:bg-[#F53003]/30 selection:text-white">
-                {/* Full-bleed atmospheric wallpaper */}
                 <img
                     src={loginBg}
                     alt=""
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 size-full object-cover object-center select-none"
                 />
-                {/* Soft dark vignette for crisp card contrast */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-radial from-transparent via-[#090B12]/35 to-[#090B12]/75"
                 />
 
-                <div className="relative z-10 flex w-full max-w-[400px] flex-col items-center">
-                    {/* Brand Header */}
+                <div className="relative z-10 flex w-full max-w-[400px] animate-fade-up flex-col items-center">
                     <div className="mb-7 flex flex-col items-center text-center">
-                        <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-lg shadow-black/30 backdrop-blur-xl">
+                        <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-lg shadow-black/30 backdrop-blur-xl transition-transform duration-300 hover:scale-105">
                             <img src={laravel} alt="LaraGopher" className="h-5 w-auto brightness-0 invert" />
                         </div>
                         <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
-                            Sign in to LaraGopher
+                            Đăng nhập LaraGopher
                         </h1>
-                        <p className="mt-1.5 text-sm text-zinc-400">
-                            Enter your credentials to continue to your workspace.
-                        </p>
+                        <p className="mt-1.5 text-sm text-zinc-400">Quản lý đơn hàng và theo dõi doanh thu bán hàng.</p>
                     </div>
 
-                    {/* Frosted Glass Auth Card */}
-                    <div className="w-full rounded-2xl border border-white/12 bg-zinc-950/60 p-7 shadow-2xl shadow-black/50 backdrop-blur-2xl sm:p-8">
-                        <Form action="/login" method="post" className="flex flex-col gap-5">
+                    <div className="w-full rounded-2xl border border-white/12 bg-zinc-950/65 p-7 shadow-2xl shadow-black/50 backdrop-blur-2xl sm:p-8">
+                        <Form action="/login" method="post" noValidate className="flex flex-col gap-5">
                             {({ errors, processing }) => (
                                 <>
+                                    <FormErrorBanner errors={errors} dark />
+
                                     <div className="flex flex-col gap-1.5">
                                         <label htmlFor="username" className="text-sm font-medium text-zinc-200">
-                                            Username
+                                            Tên đăng nhập
                                         </label>
                                         <div className="relative">
                                             <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-zinc-400">
@@ -65,23 +62,21 @@ export default function Login() {
                                                 type="text"
                                                 autoComplete="username"
                                                 autoFocus
-                                                required
-                                                placeholder="Enter your username"
+                                                placeholder="Nhập tên đăng nhập"
+                                                aria-invalid={Boolean(errors.username)}
                                                 className={`w-full rounded-xl border bg-white/[0.06] py-2.5 pr-3.5 pl-10 text-sm text-white placeholder:text-zinc-500 transition focus:bg-white/[0.09] focus:outline-none focus:ring-4 ${
                                                     errors.username
-                                                        ? 'border-red-400/80 focus:border-red-400 focus:ring-red-500/20'
+                                                        ? 'border-rose-400/80 focus:border-rose-400 focus:ring-rose-500/20'
                                                         : 'border-white/12 focus:border-[#F53003]/70 focus:ring-[#F53003]/15'
                                                 }`}
                                             />
                                         </div>
-                                        {errors.username && (
-                                            <p className="text-xs font-medium text-red-400">{errors.username}</p>
-                                        )}
+                                        <FieldError message={errors.username} dark />
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
                                         <label htmlFor="password" className="text-sm font-medium text-zinc-200">
-                                            Password
+                                            Mật khẩu
                                         </label>
                                         <div className="relative">
                                             <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-zinc-400">
@@ -103,18 +98,18 @@ export default function Login() {
                                                 name="password"
                                                 type={showPassword ? 'text' : 'password'}
                                                 autoComplete="current-password"
-                                                required
                                                 placeholder="••••••••"
+                                                aria-invalid={Boolean(errors.password)}
                                                 className={`w-full rounded-xl border bg-white/[0.06] py-2.5 pr-11 pl-10 text-sm text-white placeholder:text-zinc-500 transition focus:bg-white/[0.09] focus:outline-none focus:ring-4 ${
                                                     errors.password
-                                                        ? 'border-red-400/80 focus:border-red-400 focus:ring-red-500/20'
+                                                        ? 'border-rose-400/80 focus:border-rose-400 focus:ring-rose-500/20'
                                                         : 'border-white/12 focus:border-[#F53003]/70 focus:ring-[#F53003]/15'
                                                 }`}
                                             />
                                             <button
                                                 type="button"
                                                 onClick={() => setShowPassword((prev) => !prev)}
-                                                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                                                 className="absolute inset-y-0 right-2.5 my-auto flex size-7 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/10 hover:text-white"
                                             >
                                                 {showPassword ? (
@@ -138,9 +133,7 @@ export default function Login() {
                                                 )}
                                             </button>
                                         </div>
-                                        {errors.password && (
-                                            <p className="text-xs font-medium text-red-400">{errors.password}</p>
-                                        )}
+                                        <FieldError message={errors.password} dark />
                                     </div>
 
                                     <label className="flex cursor-pointer items-center gap-2.5 text-sm text-zinc-300 select-none">
@@ -150,13 +143,13 @@ export default function Login() {
                                             value="true"
                                             className="size-4 rounded border-white/20 bg-white/10 accent-[#F53003]"
                                         />
-                                        <span>Keep me signed in</span>
+                                        <span>Ghi nhớ đăng nhập</span>
                                     </label>
 
                                     <button
                                         type="submit"
                                         disabled={processing}
-                                        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-sm transition hover:bg-zinc-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                                        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F53003] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#F53003]/25 transition hover:bg-[#dc2b02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                                     >
                                         {processing ? (
                                             <>
@@ -180,10 +173,10 @@ export default function Login() {
                                                         d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"
                                                     />
                                                 </svg>
-                                                <span>Signing in...</span>
+                                                <span>Đang đăng nhập...</span>
                                             </>
                                         ) : (
-                                            <span>Sign in</span>
+                                            <span>Đăng nhập</span>
                                         )}
                                     </button>
                                 </>
@@ -192,7 +185,7 @@ export default function Login() {
                     </div>
 
                     <p className="mt-6 text-center text-xs text-zinc-500">
-                        Protected by session authentication &amp; rate limiting.
+                        Bảo vệ bởi xác thực phiên &amp; giới hạn tốc độ đăng nhập.
                     </p>
                 </div>
             </div>

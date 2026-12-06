@@ -19,8 +19,8 @@ type Login struct {
 
 func (f *Login) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.Username, rule.Required),
-		rule.Field(&f.Password, rule.Required),
+		rule.Field(&f.Username, rule.Required.Message("Vui lòng nhập tên đăng nhập.")),
+		rule.Field(&f.Password, rule.Required.Message("Vui lòng nhập mật khẩu.")),
 	)
 }
 
@@ -39,7 +39,7 @@ func Store(r *web.Request) *web.Response {
 
 	if _, err := rate.Check(r, key, limit); err != nil {
 		if tooMany, ok := errors.AsType[*rate.TooManyAttemptsError](err); ok {
-			return web.Fail(tooMany.On("username", "Too many login attempts. Please try again later."))
+			return web.Fail(tooMany.On("username", "Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau ít phút."))
 		}
 
 		return web.Fail(err)
@@ -48,7 +48,7 @@ func Store(r *web.Request) *web.Response {
 	if err := auth.Attempt(r, form.Username, form.Password, form.Remember); err != nil {
 		_ = rate.Hit(r, key, limit)
 
-		return web.Fail(err)
+		return web.Invalid("username", "Tên đăng nhập hoặc mật khẩu không chính xác.")
 	}
 
 	_ = rate.Clear(r, key)

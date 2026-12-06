@@ -46,3 +46,10 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+
+## Project-Specific Rules (LaraGopher)
+
+- **Brand & UI consistency**: Always keep the application name as **LaraGopher** with `resources/images/laravel.svg`. Keep all pages (`Auth/Login`, `Dashboard`, `Orders`, `Error`) visually consistent using the `#090B12` obsidian dark theme (sidebar/auth/error), `zinc-50` workspace canvas, `#F53003` primary accent, and Vietnamese UI copy.
+- **Polished error handling (no browser defaults)**: Always add `noValidate` on Inertia `<Form>` components, define Vietnamese validation messages via `.Message(...)` in Go handlers, render errors with `FieldError` and `FormErrorBanner`, use custom confirmation modals instead of `window.confirm()`, and keep `Error.tsx` localized for standard HTTP status codes.
+- **Keep docs & diagrams in sync**: Whenever routes, domain resources, or features are added, renamed, or removed, always update both `README.md` and `docs/auth-flow.svg` in the same change so no stale routes or flows remain.
+- **Commit messages**: Use clear Conventional Commits describing what was implemented (e.g., `feat: implement ...`).

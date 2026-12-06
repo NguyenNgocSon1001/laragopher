@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" width="920" height="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 704" width="920" height="704" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
   <defs>
     <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
     </marker>
-    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1" />
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F53003" />
     </marker>
     <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
@@ -15,39 +15,39 @@
   </defs>
 
   <!-- Canvas -->
-  <rect width="920" height="680" fill="#ffffff" />
+  <rect width="920" height="704" fill="#ffffff" />
 
   <!-- Outer Web Middleware Group -->
-  <rect x="36" y="24" width="848" height="594" rx="20" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 6" />
-  <text x="60" y="54" font-size="13" font-weight="600" fill="#475569">
-    Web Middleware Group: StartSession · CSRF · auth.Session (Username) · inertia.Middleware
+  <rect x="36" y="24" width="848" height="618" rx="20" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="6 6" />
+  <text x="60" y="54" font-size="13" font-weight="600" fill="#3f3f46">
+    LaraGopher Web Middleware: StartSession · CSRF · auth.Session (Username) · inertia.Middleware
   </text>
 
   <!-- 1. Root Redirect -->
-  <rect x="190" y="78" width="380" height="66" rx="12" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5" />
-  <text x="380" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#18181b">Root Redirect</text>
-  <text x="380" y="128" text-anchor="middle" font-size="12.5" fill="#57534e">GET / · Guest → /login · User → /dashboard</text>
+  <rect x="190" y="78" width="380" height="66" rx="12" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1.5" />
+  <text x="380" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#09090b">Root Redirect</text>
+  <text x="380" y="128" text-anchor="middle" font-size="12.5" fill="#52525b">GET / · Guest → /login · User → /dashboard</text>
 
   <!-- Arrow: Root -> Login -->
   <line x1="380" y1="144" x2="380" y2="178" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-gray)" />
 
   <!-- 2. Guest Only Group -->
-  <rect x="156" y="182" width="448" height="202" rx="16" fill="#eef2ff" fill-opacity="0.45" stroke="#a5b4fc" stroke-width="1.5" stroke-dasharray="5 4" />
-  <text x="174" y="204" font-size="12" font-weight="600" fill="#4338ca">Guest Only · auth.RedirectIfAuthenticated</text>
+  <rect x="156" y="182" width="448" height="202" rx="16" fill="#fff1ed" fill-opacity="0.65" stroke="#fdba9c" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="174" y="204" font-size="12" font-weight="600" fill="#c22502">Guest Only · auth.RedirectIfAuthenticated</text>
 
   <!-- 2a. Login Page -->
-  <rect x="190" y="218" width="380" height="62" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" />
-  <text x="380" y="245" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Login Page</text>
-  <text x="380" y="265" text-anchor="middle" font-size="12.5" fill="#4338ca">GET /login · Inertia Auth/Login.tsx</text>
+  <rect x="190" y="218" width="380" height="62" rx="12" fill="#fff5f2" stroke="#F53003" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="380" y="245" text-anchor="middle" font-size="15.5" font-weight="700" fill="#7c1902">Login Page</text>
+  <text x="380" y="265" text-anchor="middle" font-size="12.5" fill="#c22502">GET /login · Inertia Auth/Login.tsx</text>
 
   <!-- Arrow: Login Page -> Login Handler -->
-  <line x1="380" y1="280" x2="380" y2="306" stroke="#6366f1" stroke-width="1.6" marker-end="url(#arrow-indigo)" />
-  <text x="392" y="298" font-size="11.5" font-weight="500" fill="#4f46e5">Submit username &amp; password</text>
+  <line x1="380" y1="280" x2="380" y2="306" stroke="#F53003" stroke-width="1.6" marker-end="url(#arrow-crimson)" />
+  <text x="392" y="298" font-size="11.5" font-weight="500" fill="#c22502">Submit username &amp; password</text>
 
   <!-- 2b. Login Handler -->
-  <rect x="190" y="310" width="380" height="62" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" />
-  <text x="380" y="337" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Login Handler</text>
-  <text x="380" y="357" text-anchor="middle" font-size="12" fill="#4338ca">POST /login · Validate · Rate Limit (5/min) · auth.Attempt</text>
+  <rect x="190" y="310" width="380" height="62" rx="12" fill="#fff5f2" stroke="#F53003" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="380" y="337" text-anchor="middle" font-size="15.5" font-weight="700" fill="#7c1902">Login Handler</text>
+  <text x="380" y="357" text-anchor="middle" font-size="12" fill="#c22502">POST /login · Validate · Rate Limit (5/min) · auth.Attempt</text>
 
   <!-- Validation / Rate limit error loop (left) -->
   <path d="M 190 341 L 106 341 L 106 249 L 182 249" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-rose)" />
@@ -59,41 +59,42 @@
   <text x="392" y="406" font-size="11.5" font-weight="500" fill="#059669">Authenticated · RedirectIntended("dashboard")</text>
 
   <!-- 3. Protected Group -->
-  <rect x="156" y="422" width="448" height="176" rx="16" fill="#ecfdf5" fill-opacity="0.45" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="5 4" />
-  <text x="174" y="444" font-size="12" font-weight="600" fill="#047857">Protected · auth.Authenticate</text>
+  <rect x="156" y="422" width="448" height="200" rx="16" fill="#ecfdf5" fill-opacity="0.5" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="174" y="444" font-size="12" font-weight="600" fill="#047857">Protected · auth.Authenticate · Per-User Order Policies</text>
 
-  <!-- 3a. Dashboard & Tasks -->
-  <rect x="190" y="456" width="380" height="56" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
-  <text x="380" y="481" text-anchor="middle" font-size="15.5" font-weight="700" fill="#064e3b">Dashboard &amp; Tasks CRUD</text>
-  <text x="380" y="500" text-anchor="middle" font-size="12" fill="#065f46">GET /dashboard · /tasks (GET · POST · PUT · DELETE)</text>
+  <!-- 3a. Sales Dashboard & Orders CRUD -->
+  <rect x="190" y="456" width="380" height="78" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text x="380" y="481" text-anchor="middle" font-size="15.5" font-weight="700" fill="#064e3b">Sales Dashboard &amp; Orders CRUD</text>
+  <text x="380" y="501" text-anchor="middle" font-size="11.5" fill="#065f46">GET /dashboard (KPIs · 7-Day Trend) · /orders (GET · POST · PUT · DELETE)</text>
+  <text x="380" y="520" text-anchor="middle" font-size="11.5" fill="#047857">PATCH /orders/{order}/status · GET /orders/export (UTF-8 CSV)</text>
 
   <!-- Arrow: Dashboard -> Logout -->
-  <line x1="380" y1="512" x2="380" y2="528" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+  <line x1="380" y1="534" x2="380" y2="552" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
 
   <!-- 3b. Logout Handler -->
-  <rect x="190" y="532" width="380" height="54" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
-  <text x="380" y="556" text-anchor="middle" font-size="15.5" font-weight="700" fill="#064e3b">Logout Handler</text>
-  <text x="380" y="575" text-anchor="middle" font-size="12" fill="#065f46">POST /logout · auth.Logout · inertia.ClearHistory</text>
+  <rect x="190" y="556" width="380" height="54" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text x="380" y="580" text-anchor="middle" font-size="15.5" font-weight="700" fill="#064e3b">Logout Handler</text>
+  <text x="380" y="599" text-anchor="middle" font-size="12" fill="#065f46">POST /logout · auth.Logout · inertia.ClearHistory</text>
 
   <!-- Dashed Return: Unauthenticated guest -> Login Page -->
-  <path d="M 604 484 L 686 484 L 686 249 L 578 249" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-gray)" />
-  <text x="696" y="362" font-size="12" font-weight="500" fill="#475569">Unauthenticated guest</text>
-  <text x="696" y="379" font-size="11.5" fill="#64748b">Redirect to /login</text>
+  <path d="M 604 495 L 686 495 L 686 249 L 578 249" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-gray)" />
+  <text x="696" y="366" font-size="12" font-weight="500" fill="#475569">Unauthenticated guest</text>
+  <text x="696" y="383" font-size="11.5" fill="#64748b">Redirect to /login</text>
 
   <!-- Dashed Return: Logout -> Login Page -->
-  <path d="M 570 559 L 836 559 L 836 249 L 578 249" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)" />
-  <text x="826" y="426" text-anchor="end" font-size="11.5" font-weight="500" fill="#059669">Session cleared</text>
-  <text x="826" y="442" text-anchor="end" font-size="11.5" fill="#047857">Redirect to /login</text>
+  <path d="M 570 583 L 836 583 L 836 249 L 578 249" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)" />
+  <text x="826" y="434" text-anchor="end" font-size="11.5" font-weight="500" fill="#059669">Session cleared</text>
+  <text x="826" y="450" text-anchor="end" font-size="11.5" fill="#047857">Redirect to /login</text>
 
   <!-- Legend -->
-  <g transform="translate(36, 640)">
-    <rect x="0" y="0" width="16" height="16" rx="4" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5" />
-    <text x="24" y="13" font-size="12.5" fill="#475569">Entry Point</text>
+  <g transform="translate(36, 664)">
+    <rect x="0" y="0" width="16" height="16" rx="4" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1.5" />
+    <text x="24" y="13" font-size="12.5" fill="#52525b">Entry Point</text>
 
-    <rect x="160" y="0" width="16" height="16" rx="4" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" />
-    <text x="184" y="13" font-size="12.5" fill="#475569">Guest Only (Auth Flow)</text>
+    <rect x="160" y="0" width="16" height="16" rx="4" fill="#fff5f2" stroke="#F53003" stroke-opacity="0.55" stroke-width="1.5" />
+    <text x="184" y="13" font-size="12.5" fill="#52525b">Guest Only (Auth Flow)</text>
 
     <rect x="370" y="0" width="16" height="16" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
-    <text x="394" y="13" font-size="12.5" fill="#475569">Protected (Authenticated)</text>
+    <text x="394" y="13" font-size="12.5" fill="#52525b">Protected (Authenticated)</text>
   </g>
 </svg>

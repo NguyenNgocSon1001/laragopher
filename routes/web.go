@@ -9,8 +9,10 @@ import (
 	"go.laravel.com/web"
 
 	"app/handlers/dashboard"
+	"app/handlers/orderexports"
+	"app/handlers/orders"
+	"app/handlers/orderstatuses"
 	"app/handlers/sessions"
-	"app/handlers/tasks"
 	"app/models"
 )
 
@@ -30,10 +32,12 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
 		route.Get("/dashboard", dashboard.Show).Name("dashboard")
-		route.Get("/tasks", tasks.Index).Name("tasks.index")
-		route.Post("/tasks", tasks.Store).Name("tasks.store")
-		route.Put("/tasks/{task}", tasks.Update).Name("tasks.update")
-		route.Delete("/tasks/{task}", tasks.Destroy).Name("tasks.destroy")
+		route.Get("/orders", orders.Index).Name("orders.index")
+		route.Get("/orders/export", orderexports.Index).Name("orders.export")
+		route.Post("/orders", orders.Store).Name("orders.store")
+		route.Put("/orders/{order}", orders.Update).Name("orders.update")
+		route.Patch("/orders/{order}/status", orderstatuses.Update).Name("orders.status.update")
+		route.Delete("/orders/{order}", orders.Destroy).Name("orders.destroy")
 		route.Post("/logout", sessions.Destroy).Name("logout")
 	})
 
